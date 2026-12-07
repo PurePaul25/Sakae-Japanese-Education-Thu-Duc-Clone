@@ -317,8 +317,11 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
         if (!form.level) next.level = 'Vui lòng chọn cấp độ JLPT.';
         if (!form.category) next.category = 'Vui lòng chọn loại bộ đề.';
         if (!form.title.trim()) next.title = 'Vui lòng nhập tiêu đề bộ đề.';
+        const hasSetNumber = form.setNumber.trim() !== '';
         const num = parseInt(form.setNumber, 10);
-        if (!form.setNumber.trim() || isNaN(num) || num < 1) next.setNumber = 'Số thứ tự phải là số nguyên ≥ 1.';
+        if (hasSetNumber && (isNaN(num) || num < 1)) {
+            next.setNumber = 'Số thứ tự phải là số nguyên ≥ 1.';
+        }
         setErrors(next);
         return Object.keys(next).length === 0;
     };
@@ -333,7 +336,9 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
                 level: form.level,
                 category: form.category,
                 title: form.title.trim(),
-                setNumber: parseInt(form.setNumber, 10),
+                ...(form.setNumber.trim() && {
+                    setNumber: parseInt(form.setNumber, 10),
+                }),
                 description: form.description.trim(),
                 isActive: form.isActive,
             };
@@ -355,11 +360,11 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
             onSaved();
         } catch (err) {
             const status = err?.response?.status;
-            if (status === 409) {
+            if (status === 409 && form.setNumber.trim()) {
                 // Unique constraint: level + category + setNumber
                 setErrors((prev) => ({
                     ...prev,
-                    setNumber: `Bộ đề ${form.level} ${CATEGORY_LABELS[form.category] || form.category} số ${form.setNumber} đã tồn tại.`,
+                    setNumber: extractError(err),
                 }));
             } else {
                 addToast(extractError(err), 'error');
@@ -485,7 +490,9 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
                     {/* Set Number */}
                     <div>
                         <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                            Số thứ tự (setNumber) <span className="text-red-500">*</span>
+                            {isEdit
+                                ? 'Số thứ tự (để trống để giữ nguyên)'
+                                : 'Số thứ tự (để trống để tự động)'}
                         </label>
                         <input
                             name="setNumber"
@@ -494,13 +501,15 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
                             value={form.setNumber}
                             onChange={handleChange}
                             className={inputCls('setNumber')}
-                            placeholder="1"
+                            placeholder={isEdit ? 'Nhập số thứ tự' : 'Backend tự cấp'}
                         />
                         {errors.setNumber ? (
                             <p className="text-xs text-red-500 mt-1">{errors.setNumber}</p>
                         ) : (
                             <p className="text-xs text-slate-400 mt-1">
-                                Số thứ tự phải duy nhất trong cùng cấp độ + loại bộ đề.
+                                {isEdit
+                                    ? 'Để trống để giữ nguyên; nếu nhập số mới, số phải duy nhất trong cùng cấp độ và loại bộ đề.'
+                                    : 'Để trống để backend cấp số tiếp theo; có thể nhập số thủ công.'}
                             </p>
                         )}
                     </div>

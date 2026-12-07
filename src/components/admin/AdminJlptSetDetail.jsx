@@ -6,6 +6,7 @@
  *   onBack — callback quay lại trang danh sách
  */
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
     ChevronLeft,
     Pencil,
@@ -656,6 +657,7 @@ const SkeletonRow = () => (
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 const AdminJlptSetDetail = ({ setId, onBack }) => {
+    const navigate = useNavigate();
     const { addToast } = useToast();
     const addToastRef = useRef(addToast);
     useEffect(() => {
@@ -714,6 +716,12 @@ const AdminJlptSetDetail = ({ setId, onBack }) => {
     useEffect(() => {
         fetchSet();
     }, [fetchSet]);
+
+    useEffect(() => {
+        if (set?.category === 'READING') {
+            navigate(`/admin/dashboard/doc-hieu/${set.id}`, { replace: true });
+        }
+    }, [navigate, set]);
 
     // Modals
     const openForm = (q = null) => {
@@ -884,6 +892,13 @@ const AdminJlptSetDetail = ({ setId, onBack }) => {
                         Thử lại
                     </button>
                 </div>
+            </div>
+        );
+    }
+    if (set.category === 'READING') {
+        return (
+            <div className="flex min-h-[300px] items-center justify-center text-sm text-slate-500">
+                Đang mở quản lý Reading...
             </div>
         );
     }

@@ -12,7 +12,7 @@ import AdminBlog from '../../components/admin/AdminBlog';
 import AdminRegistrations from '../../components/admin/AdminRegistrations';
 import AdminJlptSets from '../../components/admin/AdminJlptSets';
 import AdminJlptQuestions from '../../components/admin/AdminJlptQuestions';
-import AdminJlptReading from '../../components/admin/AdminJlptReading';
+import AdminJlptReadingHierarchy from '../../components/admin/AdminJlptReadingHierarchy';
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '../../hooks/useSEO';
@@ -20,7 +20,7 @@ import { useUser } from '../../contexts/UserContext';
 import { getAdminUsers, getUserStats } from '../../services/userService';
 
 const AdminDashboard = () => {
-    const { category, subId } = useParams();
+    const { category, subId, passageId, questionId } = useParams();
     const activeTab = category || 'dashboard';
 
     const navigate = useNavigate();
@@ -287,7 +287,7 @@ const AdminDashboard = () => {
             case 'doc-hieu':
                 return (
                     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-                        <AdminJlptReading passageId={subId} />
+                        <AdminJlptReadingHierarchy setId={subId} passageId={passageId} questionId={questionId} />
                     </motion.div>
                 );
             case 'jlpt':

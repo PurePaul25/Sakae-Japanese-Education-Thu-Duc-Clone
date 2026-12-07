@@ -99,12 +99,12 @@ export const adminGetSetById = async (id) => {
 };
 
 /**
- * Tạo Practice Set mới. level + category + setNumber phải unique.
+ * Tạo Practice Set mới. Nếu bỏ setNumber, backend tự cấp số tiếp theo theo level + category.
  * POST /api/v1/admin/jlpt/practice/sets  → 201
  *
- * @param {{ level, category, title, setNumber, description?, isActive? }} data
+ * @param {{ level, category, title, setNumber?, description?, isActive? }} data
  * @returns {Promise<Object>} set vừa tạo
- * @throws {AxiosError} 409 nếu level+category+setNumber đã tồn tại
+ * @throws {AxiosError} 409 nếu số thủ công đã tồn tại hoặc xảy ra xung đột đồng thời
  */
 export const adminCreateSet = async (data) => {
   const response = await api.post('/admin/jlpt/practice/sets', data);

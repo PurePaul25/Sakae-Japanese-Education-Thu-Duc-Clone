@@ -90,6 +90,8 @@ function AppRoutes() {
                 <Route path="/admin/dashboard" element={<AdminDashboardLazy />} />
                 <Route path="/admin/dashboard/:category" element={<AdminDashboardLazy />} />
                 <Route path="/admin/dashboard/:category/:subId" element={<AdminDashboardLazy />} />
+                <Route path="/admin/dashboard/:category/:subId/:passageId" element={<AdminDashboardLazy />} />
+                <Route path="/admin/dashboard/:category/:subId/:passageId/:questionId" element={<AdminDashboardLazy />} />
 
                 <Route path="*" element={<NotFoundLazy />} />
             </Routes>
