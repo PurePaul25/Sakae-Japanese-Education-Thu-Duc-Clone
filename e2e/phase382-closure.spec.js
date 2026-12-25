@@ -6,6 +6,7 @@ import {
     createTestPrisma,
     loginViaUi,
     paceForThrottler,
+    requireE2eEnvVar,
     trackApiRequests,
     verifyBackendPointsToTestDb,
 } from './helpers/localTestEnv.js';
@@ -16,7 +17,7 @@ fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
 const P382_USER = {
     id: 'sakae_local_e2e_p382',
     email: 'sakae.local.p382@example.test',
-    password: 'LocalP382User!123',
+    password: requireE2eEnvVar('E2E_USER_P382_PASSWORD'),
 };
 
 const P382_EXAMS = {

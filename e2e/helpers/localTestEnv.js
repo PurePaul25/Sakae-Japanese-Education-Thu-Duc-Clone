@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
@@ -5,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendDir = path.resolve(__dirname, '../..');
 const backendDir = path.resolve(
     __dirname,
     '../../../../Sakae_backend/sakae-japanese-api',
@@ -16,17 +18,52 @@ const { PrismaClient } = require(
     path.join(backendDir, 'node_modules/@prisma/client'),
 );
 
+function loadLocalE2eEnv() {
+    const envPath = path.join(frontendDir, '.env.e2e.local');
+    if (!fs.existsSync(envPath)) return;
+    const content = fs.readFileSync(envPath, 'utf8');
+    for (const rawLine of content.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#')) continue;
+        const eqIndex = line.indexOf('=');
+        if (eqIndex <= 0) continue;
+        const key = line.slice(0, eqIndex).trim();
+        let value = line.slice(eqIndex + 1).trim();
+        if (
+            (value.startsWith('"') && value.endsWith('"')) ||
+            (value.startsWith("'") && value.endsWith("'"))
+        ) {
+            value = value.slice(1, -1);
+        }
+        if (process.env[key] === undefined) {
+            process.env[key] = value;
+        }
+    }
+}
+
+loadLocalE2eEnv();
+
+export function requireE2eEnvVar(name) {
+    const value = process.env[name];
+    if (!value || !value.trim()) {
+        throw new Error(
+            `Missing required local E2E credential env var: ${name}. Copy .env.e2e.example to .env.e2e.local (gitignored) and set ${name}, or export it in your shell before running Playwright.`,
+        );
+    }
+    return value;
+}
+
 export const E2E_USERS = {
     A: {
         id: 'sakae_local_e2e_user_a',
         email: 'sakae.local.e2e.a@example.test',
-        password: 'LocalE2eUserA!123',
+        password: requireE2eEnvVar('E2E_USER_A_PASSWORD'),
         name: 'Local E2E User A',
     },
     B: {
         id: 'sakae_local_e2e_user_b',
         email: 'sakae.local.e2e.b@example.test',
-        password: 'LocalE2eUserB!123',
+        password: requireE2eEnvVar('E2E_USER_B_PASSWORD'),
         name: 'Local E2E User B',
     },
 };
