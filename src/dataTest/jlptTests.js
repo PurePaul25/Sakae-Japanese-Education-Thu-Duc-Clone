@@ -1,4 +1,4 @@
-export const jlptTests = [
+const developmentJlptTests = [
     {
         id: 'n5-t1',
         level: 'N5',
@@ -198,3 +198,5 @@ export const jlptTests = [
         ],
     },
 ];
+
+export const jlptTests = import.meta.env.DEV ? developmentJlptTests : [];

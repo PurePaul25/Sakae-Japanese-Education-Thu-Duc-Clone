@@ -866,7 +866,7 @@ const AdminJlptReadingHierarchy = ({ setId, passageId, questionId }) => {
                                 min="1"
                                 value={passageForm.order}
                                 onChange={(event) => setPassageForm((form) => ({ ...form, order: event.target.value }))}
-                                placeholder={modal.item ? 'Nhập thứ tự' : 'Backend tự cấp'}
+                                placeholder={modal.item ? 'Nhập thứ tự' : 'Hệ thống tự cấp'}
                                 className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm transition duration-200 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400 dark:border-slate-700 dark:bg-slate-800"
                             />
                         </div>
@@ -916,7 +916,7 @@ const AdminJlptReadingHierarchy = ({ setId, passageId, questionId }) => {
                             <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-300">
                                 Thứ tự{' '}
                                 <span className="font-normal text-slate-400">
-                                    {modal.item ? '(để trống để giữ nguyên)' : '(để trống để backend tự cấp)'}
+                                    {modal.item ? '(để trống để giữ nguyên)' : '(để trống để Hệ thống tự cấp)'}
                                 </span>
                             </label>
                             <input
@@ -926,7 +926,7 @@ const AdminJlptReadingHierarchy = ({ setId, passageId, questionId }) => {
                                 onChange={(event) =>
                                     setQuestionForm((form) => ({ ...form, order: event.target.value }))
                                 }
-                                placeholder={modal.item ? 'Nhập thứ tự' : 'Backend tự cấp'}
+                                placeholder={modal.item ? 'Nhập thứ tự' : 'Hệ thống tự cấp'}
                                 className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm transition duration-200 focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-400 dark:border-slate-700 dark:bg-slate-800"
                             />
                         </div>
@@ -1093,7 +1093,7 @@ const AdminJlptReadingHierarchy = ({ setId, passageId, questionId }) => {
                                 <article
                                     key={item.id}
                                     onClick={() => goSet(item)}
-                                    className="cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md animate-in fade-in slide-in-from-bottom-1 duration-200 dark:border-slate-800 dark:bg-slate-900"
+                                    className="cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-red-300 hover:shadow-md animate-in fade-in slide-in-from-bottom-1 duration-200 dark:border-slate-800 dark:bg-slate-900"
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <div>

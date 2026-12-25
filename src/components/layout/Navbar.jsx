@@ -29,14 +29,7 @@ const menuItems = [
 ];
 
 function Navbar() {
-    const languages = [
-        { code: 'vi', label: 'Tiếng Việt', icon: ASSETS.ICONS.VIETNAM },
-        { code: 'ja', label: '日本語', icon: ASSETS.ICONS.JAPAN },
-    ];
-
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
-    const [selectedLang, setSelectedLang] = useState(languages[0]);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(false);
@@ -45,7 +38,6 @@ function Navbar() {
     // State và Ref cho hiệu ứng gạch chân di chuyển
     const [underlineStyle, setUnderlineStyle] = useState({ left: 0, width: 0, opacity: 0 });
     const navItemsRef = useRef([]);
-    const dropdownRef = useRef(null);
     const userDropdownRef = useRef(null);
 
     const location = useLocation();
@@ -83,38 +75,6 @@ function Navbar() {
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    // Logic Chuyển đổi ngôn ngữ
-    const handleLangSelect = (lang) => {
-        if (lang.code === 'ja') {
-            addToast(
-                'Tính năng ngôn ngữ Nhật sẽ sớm được ra mắt. Hiện tại hệ thống chỉ hỗ trợ tiếng Việt! Mong bạn thông cảm cho Sakae nhiều nha!',
-                'info',
-            );
-            setIsDropdownOpen(false);
-            return;
-        }
-        setSelectedLang(lang);
-        setIsDropdownOpen(false);
-    };
-
-    // Logic Bắt sự kiện click toàn document của chuyển đổi ngôn ngữ
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setIsDropdownOpen(false);
-            }
-            if (userDropdownRef.current && !userDropdownRef.current.contains(event.target)) {
-                setIsUserDropdownOpen(false);
-            }
-        };
-
-        document.addEventListener('mousedown', handleClickOutside);
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
     }, []);
 
     // Listen for session expiry to show error toast and redirect
@@ -239,7 +199,7 @@ function Navbar() {
                     </div>
 
                     {/* Nút đăng ký + ngôn ngữ + user + hamburger */}
-                    <div className="flex items-center gap-3 md:gap-4">
+                    <div className="flex items-center gap-3">
                         {/* Nút đăng ký học (luôn hiển thị) */}
                         <Link
                             to="/khoa-hoc-tieng-nhat"
@@ -253,7 +213,7 @@ function Navbar() {
                             <button
                                 onClick={handleLoginClick}
                                 disabled={isLoggingIn}
-                                className="hidden md:flex items-center gap-2 cursor-pointer text-gray-700 hover:text-red-600 transition duration-200 ease-out disabled:opacity-70"
+                                className="hidden md:flex items-center gap-2 cursor-pointer text-gray-700 border border-gray-300 p-2 rounded-lg hover:bg-slate-100 transition duration-200 ease-out disabled:opacity-70"
                             >
                                 {isLoggingIn ? (
                                     <motion.div
@@ -273,7 +233,7 @@ function Navbar() {
                             <button
                                 onClick={handleLoginClick}
                                 disabled={isLoggingIn}
-                                className="md:hidden flex items-center gap-1 cursor-pointer text-gray-700 hover:text-red-600 transition duration-200 ease-out text-sm disabled:opacity-70"
+                                className="md:hidden flex items-center gap-1 border border-gray-300 rounded-lg p-2 cursor-pointer text-gray-700 hover:text-red-600 transition duration-200 ease-out text-sm disabled:opacity-70"
                             >
                                 {isLoggingIn ? (
                                     <motion.div
@@ -287,54 +247,6 @@ function Navbar() {
                                 )}
                             </button>
                         )}
-
-                        {/* Chọn ngôn ngữ */}
-                        <div ref={dropdownRef} className="relative text-sm z-10">
-                            <button
-                                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                className="flex items-center gap-2 cursor-pointer rounded border border-gray-300 py-2 pl-3 pr-3 bg-white focus:outline-none focus:ring-1 focus:ring-red-500 transition duration-200 ease-out"
-                            >
-                                <img src={selectedLang.icon} alt={selectedLang.label} className="w-5 h-5" />
-                                <svg
-                                    className={`w-4 h-4 transition-transform duration-200 ease-out ${
-                                        isDropdownOpen ? 'rotate-180' : ''
-                                    }`}
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M19 9l-7 7-7-7"
-                                    ></path>
-                                </svg>
-                            </button>
-
-                            <motion.div
-                                initial={{ opacity: 0, y: -8 }}
-                                animate={isDropdownOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
-                                transition={{ duration: 0.15, ease: 'easeOut' }}
-                                className={`absolute right-0 mt-2 w-40 origin-top-right bg-white rounded-md shadow-lg border border-gray-200 ${
-                                    isDropdownOpen ? 'visible' : 'invisible'
-                                }`}
-                            >
-                                <ul className="py-1">
-                                    {languages.map((lang) => (
-                                        <li
-                                            key={lang.code}
-                                            onClick={() => handleLangSelect(lang)}
-                                            className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                                        >
-                                            <img src={lang.icon} alt={lang.label} className="w-5 h-5" />
-                                            <span>{lang.label}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </motion.div>
-                        </div>
 
                         {/* User Dropdown (khi đã login) */}
                         {user && (

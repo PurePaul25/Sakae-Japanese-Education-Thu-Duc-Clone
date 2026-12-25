@@ -10,6 +10,8 @@ import AppRoutes from './routes/AppRoutes';
 function App() {
     const location = useLocation();
     const isExamPage = location.pathname.includes('/exam') || location.pathname.includes('/result');
+    const isMockExamTakingPage =
+        location.pathname.includes('/mock-test/') && location.pathname.includes('/take');
     const isAuthPage = location.pathname.includes('/dang-nhap') || location.pathname.includes('/dang-ky');
     const isAdminPage = location.pathname.includes('/admin');
 
@@ -22,13 +24,13 @@ function App() {
 
     return (
         <div className="flex flex-col min-h-screen">
-            {!isExamPage && !isAuthPage && !isAdminPage && <Navbar />}
+            {!isExamPage && !isMockExamTakingPage && !isAuthPage && !isAdminPage && <Navbar />}
             <ScrollToTop />
             <Toast />
             <main className="flex-grow">
                 <AppRoutes />
             </main>
-            {!isExamPage && !isAuthPage && !isAdminPage && <Footer />}
+            {!isExamPage && !isMockExamTakingPage && !isAuthPage && !isAdminPage && <Footer />}
         </div>
     );
 }

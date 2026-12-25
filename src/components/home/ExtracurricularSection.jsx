@@ -71,7 +71,7 @@ function ExtracurricularSection() {
                         <div
                             key={item.id}
                             style={{ transitionDelay: isVisible ? `${index * 100}ms` : '0ms' }}
-                            className={`group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer h-64 md:h-80 transition-all duration-200 ease-out ${
+                            className={`group relative overflow-hidden rounded-2xl shadow-lg h-64 md:h-80 transition-all duration-200 ease-out ${
                                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                             }`}
                         >
@@ -82,8 +82,8 @@ function ExtracurricularSection() {
                             />
 
                             {/* Text Container */}
-                            <div className="absolute bottom-0 left-0 w-full p-4 bg-black/30 backdrop-blur-md border-t border-white/20 transition-all duration-200">
-                                <h3 className="text-white text-lg font-bold leading-tight group-hover:text-red-400 transition-colors duration-200">
+                            <div className="absolute bottom-0 left-0 w-full p-4 bg-black/30 backdrop-blur-lg border-t border-white/20 transition-all duration-200">
+                                <h3 className="text-white text-center font-bold leading-tight group-hover:text-red-400 transition-colors duration-200">
                                     {item.title}
                                 </h3>
                             </div>

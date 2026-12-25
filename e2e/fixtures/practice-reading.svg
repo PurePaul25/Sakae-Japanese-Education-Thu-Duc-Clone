@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">
+  <rect width="640" height="240" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" rx="16"/>
+  <rect x="24" y="24" width="592" height="56" rx="10" fill="#fee2e2"/>
+  <text x="44" y="60" font-family="sans-serif" font-size="22" font-weight="bold" fill="#991b1b">Sakae Local E2E Reading Illustration</text>
+  <circle cx="96" cy="156" r="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="96" y1="156" x2="96" y2="128" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <line x1="96" y1="156" x2="118" y2="156" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+  <text x="160" y="150" font-family="sans-serif" font-size="20" fill="#1e293b">06:00 — 田中さんの朝</text>
+  <text x="160" y="180" font-family="sans-serif" font-size="15" fill="#475569">Local test fixture SVG image</text>
+</svg>

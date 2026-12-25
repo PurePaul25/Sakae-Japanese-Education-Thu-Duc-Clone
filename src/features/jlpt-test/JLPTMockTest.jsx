@@ -1,10 +1,13 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import JLPTHub from './JLPTHub';
-import LevelSelection from './LevelSelection';
-import TestSelection from './TestSelection';
-import ExamView from './ExamView';
-import ResultView from './ResultView';
+import MockExamList from './mock-exam/MockExamList';
+import MockExamDetail from './mock-exam/MockExamDetail';
+import MockExamHistory from './mock-exam/MockExamHistory';
+import MockExamPrepare from './mock-exam/MockExamPrepare';
+import MockExamTakingView from './mock-exam/MockExamTakingView';
+import MockExamResult from './mock-exam/MockExamResult';
+import ProtectedRoute from '../../components/auth/ProtectedRoute';
 
 // Practice — selection screens
 import PracticeLevelSelection from './practice/PracticeLevelSelection';
@@ -15,17 +18,78 @@ import PracticeTestSelection from './practice/PracticeTestSelection';
 import PracticeSetExamView from './practice/PracticeSetExamView';
 import PracticeSetResultView from './practice/PracticeSetResultView';
 
+const LegacyExamView = React.lazy(() => import('./ExamView'));
+const LegacyResultView = React.lazy(() => import('./ResultView'));
+
 const JLPTMockTest = () => {
     return (
         <Routes>
             <Route index element={<JLPTHub />} />
 
             {/* ── Mock Test ─────────────────────────────────────────────── */}
-            <Route path="mock-test" element={<LevelSelection />} />
-            <Route path="mock-test/level/:levelId" element={<TestSelection />} />
-            <Route path="exam/:testId/:qIndex" element={<ExamView />} />
-            <Route path="exam/:testId" element={<ExamView />} />
-            <Route path="result/:testId" element={<ResultView />} />
+            <Route
+                path="mock-test"
+                element={
+                    <ProtectedRoute>
+                        <MockExamList />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="mock-test/:examId"
+                element={
+                    <ProtectedRoute>
+                        <MockExamDetail />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="mock-test/:examId/attempts"
+                element={
+                    <ProtectedRoute>
+                        <MockExamHistory />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="mock-test/:examId/attempts/:attemptId/prepare"
+                element={
+                    <ProtectedRoute>
+                        <MockExamPrepare />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="mock-test/:examId/attempts/:attemptId/take"
+                element={
+                    <ProtectedRoute>
+                        <MockExamTakingView />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="mock-test/:examId/attempts/:attemptId/take/:sessionId"
+                element={
+                    <ProtectedRoute>
+                        <MockExamTakingView />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="mock-test/:examId/attempts/:attemptId/result"
+                element={
+                    <ProtectedRoute>
+                        <MockExamResult />
+                    </ProtectedRoute>
+                }
+            />
+            {import.meta.env.DEV && (
+                <>
+                    <Route path="exam/:testId/:qIndex" element={<LegacyExamView />} />
+                    <Route path="exam/:testId" element={<LegacyExamView />} />
+                    <Route path="result/:testId" element={<LegacyResultView />} />
+                </>
+            )}
 
             {/* ── Practice — level / category selection ─────────────────── */}
             <Route path="practice" element={<PracticeLevelSelection />} />

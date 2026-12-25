@@ -22,7 +22,7 @@ export default function SearchBar({ setIsMenuOpen }) {
     };
 
     return (
-        <div className="relative w-70 lg:w-60">
+        <div className="relative w-70 lg:w-65">
             <input
                 type="text"
                 placeholder="Tìm kiếm..."

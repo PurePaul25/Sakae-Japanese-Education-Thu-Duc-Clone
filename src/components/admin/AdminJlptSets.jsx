@@ -490,9 +490,7 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
                     {/* Set Number */}
                     <div>
                         <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                            {isEdit
-                                ? 'Số thứ tự (để trống để giữ nguyên)'
-                                : 'Số thứ tự (để trống để tự động)'}
+                            {isEdit ? 'Số thứ tự (để trống để giữ nguyên)' : 'Số thứ tự (để trống để tự động)'}
                         </label>
                         <input
                             name="setNumber"
@@ -501,7 +499,7 @@ const SetFormModal = ({ editSet, onClose, onSaved, show }) => {
                             value={form.setNumber}
                             onChange={handleChange}
                             className={inputCls('setNumber')}
-                            placeholder={isEdit ? 'Nhập số thứ tự' : 'Backend tự cấp'}
+                            placeholder={isEdit ? 'Nhập số thứ tự' : 'Hệ thống tự cấp'}
                         />
                         {errors.setNumber ? (
                             <p className="text-xs text-red-500 mt-1">{errors.setNumber}</p>
